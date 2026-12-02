@@ -8,7 +8,9 @@ export interface TranslationSchema {
   };
   hero: {
     eyebrow: string;
-    headlineLines: [string, string, string];
+    edition: string;
+    posterLines: [string, string];
+    subtitle: string;
     bio: string;
     primaryCta: string;
     secondaryCta: string;
@@ -50,13 +52,11 @@ export const translations: Record<Locale, TranslationSchema> = {
       languageLabel: "Switch language",
     },
     hero: {
-      eyebrow: "FULLSTACK DEVELOPER · MALANG, ID",
-      headlineLines: [
-        "Fullstack developer",
-        "building clean,",
-        "useful web apps.",
-      ],
-      bio: "I'm Zakki — a university student and fullstack developer focused on thoughtful interfaces and reliable backend systems with Laravel, React, and MySQL.",
+      eyebrow: "FULLSTACK DEVELOPER — MALANG, INDONESIA",
+      edition: "PORTFOLIO // 2026",
+      posterLines: ["Ramadhan", "Zakki"],
+      subtitle: "Clean interfaces, dependable backend systems.",
+      bio: "I'm Zakki — a university student and fullstack developer focused on thoughtful interfaces and reliable backend systems.",
       primaryCta: "View Projects",
       secondaryCta: "Get in Touch",
     },
@@ -96,13 +96,11 @@ export const translations: Record<Locale, TranslationSchema> = {
       languageLabel: "Ganti bahasa",
     },
     hero: {
-      eyebrow: "FULLSTACK DEVELOPER · MALANG, ID",
-      headlineLines: [
-        "Fullstack developer",
-        "membangun web",
-        "bersih & bermanfaat.",
-      ],
-      bio: "Saya Zakki — mahasiswa sekaligus fullstack developer yang fokus membangun antarmuka rapi dan sistem backend andal dengan Laravel, React, dan MySQL.",
+      eyebrow: "FULLSTACK DEVELOPER — MALANG, INDONESIA",
+      edition: "PORTFOLIO // 2026",
+      posterLines: ["Ramadhan", "Zakki"],
+      subtitle: "Antarmuka bersih dan sistem backend yang andal.",
+      bio: "Saya Zakki — mahasiswa sekaligus fullstack developer yang fokus membangun antarmuka rapi dan sistem backend yang andal.",
       primaryCta: "Lihat Proyek",
       secondaryCta: "Hubungi Saya",
     },

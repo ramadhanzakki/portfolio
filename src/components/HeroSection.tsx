@@ -64,34 +64,46 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col justify-end px-6 pt-28 pb-10 md:px-12 md:pb-14 lg:px-16 lg:pb-16"
+      className="relative flex min-h-[100svh] flex-col justify-between px-6 pt-24 pb-10 md:px-12 md:pt-28 md:pb-12 lg:px-16 lg:pt-32 lg:pb-14"
     >
       <div
         ref={contentRef}
-        className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-8"
+        className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between gap-12"
       >
-        {/* Bottom-left: Eyebrow + Oversized Display Headline */}
-        <div className="lg:col-span-7">
-          <p className="hero-fade-in mb-5 font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-muted)] uppercase">
-            {t.hero.eyebrow}
-          </p>
+        {/* Upper Typographic Poster Block */}
+        <div className="pt-2 md:pt-4">
+          <div className="hero-fade-in flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-medium tracking-[0.12em] text-[var(--text-muted)] uppercase">
+            <span>{t.hero.eyebrow}</span>
+            <span>{t.hero.edition}</span>
+          </div>
 
-          <h1 className="text-[clamp(2.5rem,6.1vw,5.35rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--text-primary)]">
-            {t.hero.headlineLines.map((line, index) => (
-              <span key={index} className="block overflow-hidden pb-1.5">
-                <span className="hero-reveal-line block">{line}</span>
+          <h1 className="mt-5 text-[clamp(2.65rem,10.6vw,9.25rem)] font-bold uppercase leading-[0.93] tracking-[-0.045em] text-[var(--text-primary)] md:mt-7">
+            <span className="block overflow-hidden pb-1">
+              <span className="hero-reveal-line block">
+                {t.hero.posterLines[0]}
               </span>
-            ))}
+            </span>
+            <span className="block overflow-hidden pb-1">
+              <span className="hero-reveal-line block">
+                {t.hero.posterLines[1]}
+                <span className="text-[var(--accent)]">.</span>
+              </span>
+            </span>
           </h1>
         </div>
 
-        {/* Bottom-right: Short Bio + Signature Pill CTAs */}
-        <div className="hero-fade-in flex flex-col gap-7 lg:col-span-5 lg:pl-8">
-          <p className="max-w-[38ch] text-base leading-[1.6] text-[var(--text-secondary)] md:text-[1.0625rem]">
-            {t.hero.bio}
-          </p>
+        {/* Bottom Balanced Bar (No Tech Stack Pills) */}
+        <div className="hero-fade-in grid grid-cols-1 items-end gap-8 border-t border-[var(--border-subtle)] pt-7 md:pt-8 lg:grid-cols-12">
+          <div className="space-y-2.5 lg:col-span-7">
+            <p className="text-base font-medium tracking-[-0.015em] text-[var(--text-primary)] md:text-lg">
+              {t.hero.subtitle}
+            </p>
+            <p className="max-w-[52ch] text-sm leading-[1.65] text-[var(--text-secondary)] md:text-base">
+              {t.hero.bio}
+            </p>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-3.5">
+          <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">
             <button
               type="button"
               onClick={() => scrollTo("#projects")}
